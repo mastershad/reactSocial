@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/reactSocial/static/css/main.0c9724cd.css",
+    "main.js": "/reactSocial/static/js/main.4dcae18c.js",
+    "static/js/422.cf2d38d0.chunk.js": "/reactSocial/static/js/422.cf2d38d0.chunk.js",
+    "static/media/user-logo.png": "/reactSocial/static/media/user-logo.eda6035898d1b5aca758.png",
+    "index.html": "/reactSocial/index.html",
+    "main.0c9724cd.css.map": "/reactSocial/static/css/main.0c9724cd.css.map",
+    "main.4dcae18c.js.map": "/reactSocial/static/js/main.4dcae18c.js.map",
+    "422.cf2d38d0.chunk.js.map": "/reactSocial/static/js/422.cf2d38d0.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0c9724cd.css",
+    "static/js/main.4dcae18c.js"
+  ]
+}
