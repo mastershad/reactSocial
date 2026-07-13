@@ -1,70 +1,65 @@
-# Getting Started with Create React App
+# React Social
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A single-page social network UI built with React + Redux: profile feed, private messages, and a paginated user directory with live follow/unfollow data.
 
-## Available Scripts
+**[Live demo](https://mastershad.github.io/reactSocial/)**
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Profile** — post feed with like counts, add a new post
+- **Messages** — dialogs list and per-conversation message thread
+- **Users** — paginated directory that fetches real user data (with follow state) from a public REST API and lets you follow/unfollow
+- Client-side routing between the three sections via React Router
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Tech stack
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- React 17 (class + functional components)
+- Redux (`createStore` + `combineReducers`, four reducers: profile, dialogs, sidebar, users)
+- react-redux (`connect`, `Provider`)
+- react-router-dom
+- axios for API requests
+- Create React App / react-scripts
 
-### `npm test`
+## Project structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+  components/
+    Header/, NavBar/                # layout chrome
+    Profile/                        # post feed
+    Dialogs/                        # messages
+    Users/                          # paginated user directory (fetches live data)
+  redux/
+    redux-store.js                  # combineReducers + createStore
+    profile-reducer.js, dialogs-reducer.js,
+    sidebar-reducer.js, users-reducer.js
+```
 
-### `npm run build`
+## Running locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Opens on [http://localhost:3000](http://localhost:3000). The Users page calls a public demo API (`social-network.samuraijs.com`), so it needs an internet connection to load real data.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Tests
 
-### `npm run eject`
+```bash
+npm test
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Covers the four Redux reducers (add post, update post draft, send message, follow/unfollow, pagination) and a smoke test that the app shell renders with routing and the Redux store wired up.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Deployment
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Deployed to GitHub Pages via the [`gh-pages`](https://www.npmjs.com/package/gh-pages) package:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run deploy
+```
 
-## Learn More
+## License
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[MIT](./LICENSE)
